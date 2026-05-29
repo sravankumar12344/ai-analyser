@@ -1,0 +1,293 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body{
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+        }
+
+        .container{
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header{
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1{
+            font-size: 42px;
+            color: #38bdf8;
+        }
+
+        .header p{
+            margin-top: 10px;
+            color: #94a3b8;
+        }
+
+        .upload-box{
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+        }
+
+        input{
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 10px;
+        }
+
+        button{
+            padding: 12px 25px;
+            background: #38bdf8;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #0ea5e9;
+        }
+
+        .dashboard{
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card{
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h2{
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        .circle{
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #38bdf8 {{score}}%,
+                #334155 {{score}}%
+            );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+        }
+
+        .inner-circle{
+            width: 135px;
+            height: 135px;
+            background: #0f172a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .feedback{
+            text-align: center;
+            margin-top: 20px;
+            font-size: 22px;
+            color: #38bdf8;
+        }
+
+        .tag{
+            display: inline-block;
+            background: #334155;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin: 6px;
+            font-size: 14px;
+        }
+
+        .good{
+            background: #14532d;
+        }
+
+        .bad{
+            background: #7f1d1d;
+        }
+
+        .improve{
+            background: #78350f;
+        }
+
+        .footer{
+            margin-top: 40px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 800px){
+
+            .dashboard{
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p>Professional ATS Resume Scanning System</p>
+
+    </div>
+
+    <div class="upload-box">
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="resume" required>
+
+            <button type="submit">
+                Analyze Resume
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if skills %}
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <h2>ATS Score</h2>
+
+            <div class="circle">
+
+                <div class="inner-circle">
+
+                    {{score}}%
+
+                </div>
+
+            </div>
+
+            <div class="feedback">
+
+                {{feedback}}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Detected Skills</h2>
+
+            {% for skill in skills %}
+
+                <span class="tag good">
+                    {{skill}}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="card">
+
+            <h2>Missing Skills</h2>
+
+            {% for skill in missing_skills %}
+
+                <span class="tag bad">
+                    {{skill}}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="card">
+
+            <h2>Strengths</h2>
+
+            {% for item in strengths %}
+
+                <span class="tag good">
+                    {{item}}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="card">
+
+            <h2>Areas to Improve</h2>
+
+            {% for item in improvements %}
+
+                <span class="tag improve">
+                    {{item}}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+
+        Powered by AI • Flask • Python • ATS Engine
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```
